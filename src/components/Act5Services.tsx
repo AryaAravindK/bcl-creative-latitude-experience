@@ -72,6 +72,22 @@ function ServiceOrbit({ services, selectedService, setSelectedService }: any) {
   );
 }
 
+function Scene({ services, selectedService, setSelectedService }: any) {
+  return (
+    <>
+      <ambientLight intensity={0.3} />
+      <pointLight position={[10, 10, 10]} intensity={1} color="#d4af37" />
+      <pointLight position={[-10, -10, -10]} intensity={0.5} color="#00d4ff" />
+      
+      <ServiceOrbit 
+        services={services}
+        selectedService={selectedService}
+        setSelectedService={setSelectedService}
+      />
+    </>
+  );
+}
+
 export default function Act5Services() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [selectedService, setSelectedService] = useState<number | null>(null);
@@ -132,11 +148,11 @@ export default function Act5Services() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full min-h-screen bg-bcl-black py-32 px-8 overflow-hidden"
+      className="relative w-full min-h-screen bg-black py-32 px-8 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-16">
-          <h2 className="text-6xl md:text-8xl font-bold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-bcl-gold to-bcl-cyan">
+          <h2 className="text-6xl md:text-8xl font-bold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-[#d4af37] to-[#00d4ff]">
             Solutions
           </h2>
           <p className="text-xl md:text-2xl text-white/70 max-w-3xl mx-auto">
@@ -167,8 +183,8 @@ export default function Act5Services() {
               key={index}
               className={`service-card group relative p-6 rounded-xl border-2 transition-all duration-500 cursor-pointer ${
                 selectedService === index
-                  ? 'border-bcl-cyan bg-bcl-cyan/10 scale-105'
-                  : 'border-white/10 bg-bcl-charcoal/30 hover:border-bcl-gold'
+                  ? 'border-[#00d4ff] bg-[#00d4ff]/10 scale-105'
+                  : 'border-white/10 bg-gray-900/30 hover:border-[#d4af37]'
               }`}
               onClick={() => setSelectedService(selectedService === index ? null : index)}
               onMouseEnter={() => setSelectedService(index)}
@@ -184,7 +200,7 @@ export default function Act5Services() {
               </p>
 
               {/* Hover glow */}
-              <div className="absolute -inset-1 bg-gradient-to-r from-bcl-gold to-bcl-cyan rounded-xl opacity-0 group-hover:opacity-20 blur-lg transition-opacity duration-500 -z-10" />
+              <div className="absolute -inset-1 bg-gradient-to-r from-[#d4af37] to-[#00d4ff] rounded-xl opacity-0 group-hover:opacity-20 blur-lg transition-opacity duration-500 -z-10" />
             </div>
           ))}
         </div>
@@ -192,8 +208,8 @@ export default function Act5Services() {
 
       {/* Background effects */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-bcl-gold/10 rounded-full blur-[120px]" />
-        <div className="absolute bottom-1/4 right-1/4 w-[600px] h-[600px] bg-bcl-cyan/10 rounded-full blur-[120px]" />
+        <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-[#d4af37]/10 rounded-full blur-[120px]" />
+        <div className="absolute bottom-1/4 right-1/4 w-[600px] h-[600px] bg-[#00d4ff]/10 rounded-full blur-[120px]" />
       </div>
     </section>
   );

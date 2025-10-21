@@ -10,7 +10,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 // Glass Shard Component with reflections
-function GlassShard({ position, rotation, scale, delay = 0 }) {
+function GlassShard({ position, rotation, scale, delay = 0 }: { position: [number, number, number], rotation: [number, number, number], scale: [number, number, number], delay?: number }) {
   const meshRef = useRef<THREE.Mesh>(null);
 
   useEffect(() => {
@@ -105,12 +105,14 @@ function ParticleSystem() {
           count={particleCount}
           array={particles}
           itemSize={3}
+          args={[particles, 3]}
         />
         <bufferAttribute
           attach="attributes-color"
           count={particleCount}
           array={colors}
           itemSize={3}
+          args={[colors, 3]}
         />
       </bufferGeometry>
       <pointsMaterial
@@ -286,7 +288,7 @@ export default function Act1Hero() {
       {/* BCL Logo overlay */}
       <div className="absolute z-10 text-center pointer-events-none">
         <h1 
-          className="text-[20vw] font-bold tracking-tighter leading-none text-transparent bg-clip-text bg-gradient-to-r from-bcl-gold via-bcl-cyan to-bcl-gold"
+          className="text-[20vw] font-bold tracking-tighter leading-none text-transparent bg-clip-text bg-gradient-to-r from-[#d4af37] via-[#00d4ff] to-[#d4af37]"
           style={{
             textShadow: '0 0 40px rgba(212, 175, 55, 0.3)',
             filter: 'drop-shadow(0 0 20px rgba(0, 212, 255, 0.3))'
@@ -319,8 +321,8 @@ export default function Act1Hero() {
 
       {/* Scroll indicator with glow */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 animate-bounce">
-        <div className="w-6 h-10 border-2 border-bcl-gold rounded-full flex items-start justify-center p-2 shadow-[0_0_20px_rgba(212,175,55,0.5)]">
-          <div className="w-1.5 h-1.5 bg-bcl-gold rounded-full animate-pulse shadow-[0_0_10px_rgba(212,175,55,0.8)]" />
+        <div className="w-6 h-10 border-2 border-[#d4af37] rounded-full flex items-start justify-center p-2 shadow-[0_0_20px_rgba(212,175,55,0.5)]">
+          <div className="w-1.5 h-1.5 bg-[#d4af37] rounded-full animate-pulse shadow-[0_0_10px_rgba(212,175,55,0.8)]" />
         </div>
       </div>
     </section>

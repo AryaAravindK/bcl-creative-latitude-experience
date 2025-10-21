@@ -94,7 +94,7 @@ export default function Act7CTA() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full min-h-screen bg-gradient-to-b from-bcl-black via-bcl-charcoal to-bcl-black flex items-center justify-center overflow-hidden"
+      className="relative w-full min-h-screen bg-gradient-to-b from-black via-gray-900 to-black flex items-center justify-center overflow-hidden"
     >
       {/* 3D Background */}
       <div className="absolute inset-0 z-0">
@@ -108,12 +108,12 @@ export default function Act7CTA() {
       </div>
 
       {/* Sunrise gradient effect */}
-      <div className="absolute inset-0 bg-gradient-to-t from-bcl-gold/20 via-transparent to-transparent pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#d4af37]/20 via-transparent to-transparent pointer-events-none" />
 
       {/* Content */}
       <div className="relative z-10 text-center px-8 max-w-5xl mx-auto">
         <div className="cta-text">
-          <h2 className="text-6xl md:text-9xl font-bold mb-8 text-transparent bg-clip-text bg-gradient-to-r from-bcl-gold via-white to-bcl-cyan leading-tight">
+          <h2 className="text-6xl md:text-9xl font-bold mb-8 text-transparent bg-clip-text bg-gradient-to-r from-[#d4af37] via-white to-[#00d4ff] leading-tight">
             Your Story<br />Deserves to Be Seen
           </h2>
           
@@ -123,7 +123,7 @@ export default function Act7CTA() {
 
           <button
             onClick={() => setShowForm(true)}
-            className="group relative px-12 py-6 bg-gradient-to-r from-bcl-gold to-bcl-cyan rounded-full text-bcl-black text-xl font-bold hover:scale-110 transition-all duration-500 shadow-2xl hover:shadow-bcl-gold/50 overflow-hidden"
+            className="group relative px-12 py-6 bg-gradient-to-r from-[#d4af37] to-[#00d4ff] rounded-full text-black text-xl font-bold hover:scale-110 transition-all duration-500 shadow-2xl hover:shadow-[#d4af37]/50 overflow-hidden"
           >
             <span className="relative z-10">Start a Project</span>
             
@@ -131,16 +131,16 @@ export default function Act7CTA() {
             <span className="absolute inset-0 rounded-full bg-white opacity-0 group-hover:opacity-20 group-hover:animate-ping" />
             
             {/* Glow effect */}
-            <span className="absolute -inset-1 rounded-full bg-gradient-to-r from-bcl-gold to-bcl-cyan opacity-50 blur-lg group-hover:opacity-75 transition-opacity duration-500" />
+            <span className="absolute -inset-1 rounded-full bg-gradient-to-r from-[#d4af37] to-[#00d4ff] opacity-50 blur-lg group-hover:opacity-75 transition-opacity duration-500" />
           </button>
 
           {/* Contact info */}
           <div className="mt-16 flex flex-col md:flex-row items-center justify-center gap-8 text-white/60">
-            <a href="mailto:hello@bcl.studio" className="hover:text-bcl-gold transition-colors duration-300">
+            <a href="mailto:hello@bcl.studio" className="hover:text-[#d4af37] transition-colors duration-300">
               hello@bcl.studio
             </a>
             <span className="hidden md:block">•</span>
-            <a href="tel:+1234567890" className="hover:text-bcl-cyan transition-colors duration-300">
+            <a href="tel:+1234567890" className="hover:text-[#00d4ff] transition-colors duration-300">
               +1 (234) 567-890
             </a>
           </div>
@@ -149,10 +149,10 @@ export default function Act7CTA() {
 
       {/* Sliding Contact Form */}
       {showForm && (
-        <div className="fixed inset-0 z-50 flex items-center justify-end bg-bcl-black/80 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 flex items-center justify-end bg-black/80 backdrop-blur-sm">
           <div
             ref={formRef}
-            className="w-full md:w-[600px] h-full bg-gradient-to-br from-bcl-charcoal to-bcl-black border-l-4 border-bcl-gold p-12 overflow-y-auto shadow-2xl"
+            className="w-full md:w-[600px] h-full bg-gradient-to-br from-gray-800 to-black border-l-4 border-[#d4af37] p-12 overflow-y-auto shadow-2xl"
           >
             <button
               onClick={() => setShowForm(false)}
@@ -161,7 +161,7 @@ export default function Act7CTA() {
               ×
             </button>
 
-            <h3 className="text-4xl font-bold text-bcl-gold mb-4">
+            <h3 className="text-4xl font-bold text-[#d4af37] mb-4">
               Let's Talk
             </h3>
             <p className="text-white/70 mb-8">
@@ -179,7 +179,7 @@ export default function Act7CTA() {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 bg-bcl-black/50 border-2 border-white/10 rounded-lg text-white focus:border-bcl-gold focus:outline-none transition-colors duration-300"
+                  className="w-full px-4 py-3 bg-black/50 border-2 border-white/10 rounded-lg text-white focus:border-[#d4af37] focus:outline-none transition-colors duration-300"
                   placeholder="John Doe"
                 />
               </div>
@@ -194,7 +194,7 @@ export default function Act7CTA() {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-3 bg-bcl-black/50 border-2 border-white/10 rounded-lg text-white focus:border-bcl-gold focus:outline-none transition-colors duration-300"
+                  className="w-full px-4 py-3 bg-black/50 border-2 border-white/10 rounded-lg text-white focus:border-[#d4af37] focus:outline-none transition-colors duration-300"
                   placeholder="john@example.com"
                 />
               </div>
@@ -208,7 +208,7 @@ export default function Act7CTA() {
                   name="company"
                   value={formData.company}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 bg-bcl-black/50 border-2 border-white/10 rounded-lg text-white focus:border-bcl-gold focus:outline-none transition-colors duration-300"
+                  className="w-full px-4 py-3 bg-black/50 border-2 border-white/10 rounded-lg text-white focus:border-[#d4af37] focus:outline-none transition-colors duration-300"
                   placeholder="Acme Inc."
                 />
               </div>
@@ -223,14 +223,14 @@ export default function Act7CTA() {
                   onChange={handleChange}
                   required
                   rows={6}
-                  className="w-full px-4 py-3 bg-bcl-black/50 border-2 border-white/10 rounded-lg text-white focus:border-bcl-gold focus:outline-none transition-colors duration-300 resize-none"
+                  className="w-full px-4 py-3 bg-black/50 border-2 border-white/10 rounded-lg text-white focus:border-[#d4af37] focus:outline-none transition-colors duration-300 resize-none"
                   placeholder="I'm looking for..."
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-4 bg-gradient-to-r from-bcl-gold to-bcl-cyan rounded-lg text-bcl-black text-lg font-bold hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-bcl-gold/50"
+                className="w-full py-4 bg-gradient-to-r from-[#d4af37] to-[#00d4ff] rounded-lg text-black text-lg font-bold hover:scale-105 transition-all duration-300 shadow-lg hover:shadow-[#d4af37]/50"
               >
                 Send Message
               </button>
@@ -244,7 +244,7 @@ export default function Act7CTA() {
         {[...Array(30)].map((_, i) => (
           <div
             key={i}
-            className="absolute w-2 h-2 bg-bcl-gold/20 rounded-full animate-float"
+            className="absolute w-2 h-2 bg-[#d4af37]/20 rounded-full animate-float"
             style={{
               left: `${Math.random() * 100}%`,
               top: `${Math.random() * 100}%`,

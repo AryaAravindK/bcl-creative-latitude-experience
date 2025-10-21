@@ -10,7 +10,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 // Glass ribbon component
-function GlassRibbon({ position, delay = 0 }) {
+function GlassRibbon({ position, delay = 0 }: { position: [number, number, number], delay?: number }) {
   const meshRef = useRef<THREE.Mesh>(null);
 
   useEffect(() => {
@@ -157,6 +157,7 @@ function FloatingParticles() {
           count={count}
           array={positions}
           itemSize={3}
+          args={[positions, 3]}
         />
       </bufferGeometry>
       <pointsMaterial
@@ -253,7 +254,7 @@ export default function Act2Philosophy() {
     <section
       ref={sectionRef}
       data-act="philosophy"
-      className="relative w-full min-h-screen bg-gradient-to-b from-bcl-black via-bcl-charcoal to-bcl-black py-32 px-8 overflow-hidden"
+      className="relative w-full min-h-screen bg-gradient-to-b from-black via-gray-900 to-black py-32 px-8 overflow-hidden"
     >
       {/* Three.js Background */}
       <div className="absolute inset-0 z-0 opacity-40">
@@ -263,7 +264,7 @@ export default function Act2Philosophy() {
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto">
-        <h2 className="text-6xl md:text-8xl font-bold text-center mb-8 text-transparent bg-clip-text bg-gradient-to-r from-bcl-gold to-bcl-cyan">
+        <h2 className="text-6xl md:text-8xl font-bold text-center mb-8 text-transparent bg-clip-text bg-gradient-to-r from-[#d4af37] to-[#00d4ff]">
           Our Creed
         </h2>
         
@@ -276,13 +277,13 @@ export default function Act2Philosophy() {
             <div
               key={index}
               ref={(el) => { itemsRef.current[index] = el; }}
-              className="group relative bg-bcl-charcoal/50 backdrop-blur-sm p-8 rounded-2xl border border-white/10 hover:border-bcl-gold/50 transition-all duration-500 transform hover:scale-105"
+              className="group relative bg-gray-900/50 backdrop-blur-sm p-8 rounded-2xl border border-white/10 hover:border-[#d4af37]/50 transition-all duration-500 transform hover:scale-105"
               style={{ perspective: '1000px' }}
             >
               <div className="text-6xl mb-6 group-hover:scale-110 transition-transform duration-300">
                 {item.icon}
               </div>
-              <h3 className="text-3xl font-bold text-bcl-gold mb-4">
+              <h3 className="text-3xl font-bold text-[#d4af37] mb-4">
                 {item.title}
               </h3>
               <p className="text-lg text-white/80 leading-relaxed">
@@ -290,8 +291,8 @@ export default function Act2Philosophy() {
               </p>
               
               {/* Glow effect */}
-              <div className="absolute -top-4 -right-4 w-32 h-32 bg-bcl-cyan/20 rounded-full blur-3xl group-hover:bg-bcl-gold/30 transition-all duration-500" />
-              <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-bcl-gold/20 rounded-full blur-3xl group-hover:bg-bcl-cyan/30 transition-all duration-500" />
+              <div className="absolute -top-4 -right-4 w-32 h-32 bg-[#00d4ff]/20 rounded-full blur-3xl group-hover:bg-[#d4af37]/30 transition-all duration-500" />
+              <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-[#d4af37]/20 rounded-full blur-3xl group-hover:bg-[#00d4ff]/30 transition-all duration-500" />
             </div>
           ))}
         </div>
