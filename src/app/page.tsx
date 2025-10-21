@@ -14,25 +14,23 @@ import SoundSystem from '@/components/SoundSystem';
 
 export default function Home() {
   return (
-    <div className="relative bg-black text-white overflow-x-hidden">
-      {/* Fixed 3D Canvas Background */}
+    <SmoothScroll>
+      <CustomCursor />
+      <SoundSystem />
+      
+      {/* Fixed 3D Background Canvas */}
       <BCL3DScene />
       
       {/* Scrollable Content */}
-      <SmoothScroll>
-        <CustomCursor />
-        <SoundSystem />
-        
-        <main className="relative z-10">
-          <Act1Hero />
-          <Act2Philosophy />
-          <Act3Portfolio />
-          <Act4Team />
-          <Act5Services />
-          <Act6Alumni />
-          <Act7CTA />
-        </main>
-      </SmoothScroll>
-    </div>
+      <main className="relative z-10 w-full">
+        <Act1Hero />
+        <Act2Philosophy />
+        <Act3Portfolio />
+        <Act4Team />
+        <Act5Services />
+        <Act6Alumni />
+        <Act7CTA />
+      </main>
+    </SmoothScroll>
   );
 }
