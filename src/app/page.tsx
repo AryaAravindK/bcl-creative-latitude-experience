@@ -4,6 +4,7 @@ import SmoothScroll from '@/components/SmoothScroll';
 import CustomCursor from '@/components/CustomCursor';
 import FloatingHeader from '@/components/FloatingHeader';
 import Act1Hero from '@/components/Act1Hero';
+import Act1_5Hyperspeed from '@/components/Act1_5Hyperspeed';
 import Act2Philosophy from '@/components/Act2Philosophy';
 import Act3Portfolio from '@/components/Act3Portfolio';
 import Act4Team from '@/components/Act4Team';
@@ -22,6 +23,9 @@ export default function Home() {
       <main className="relative w-full">
         <div id="hero">
           <Act1Hero />
+        </div>
+        <div id="hyperspeed">
+          <Act1_5Hyperspeed />
         </div>
         <div id="philosophy">
           <Act2Philosophy />
