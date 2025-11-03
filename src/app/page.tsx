@@ -2,7 +2,7 @@
 
 import SmoothScroll from '@/components/SmoothScroll';
 import CustomCursor from '@/components/CustomCursor';
-import BCL3DScene from '@/components/BCL3DScene';
+import FloatingHeader from '@/components/FloatingHeader';
 import Act1Hero from '@/components/Act1Hero';
 import Act2Philosophy from '@/components/Act2Philosophy';
 import Act3Portfolio from '@/components/Act3Portfolio';
@@ -14,25 +14,34 @@ import SoundSystem from '@/components/SoundSystem';
 
 export default function Home() {
   return (
-    <div className="relative bg-black text-white overflow-x-hidden">
-      {/* Fixed 3D Canvas Background */}
-      <BCL3DScene />
+    <SmoothScroll>
+      <CustomCursor />
+      <SoundSystem />
+      <FloatingHeader />
       
-      {/* Scrollable Content */}
-      <SmoothScroll>
-        <CustomCursor />
-        <SoundSystem />
-        
-        <main className="relative z-10">
+      <main className="relative w-full">
+        <div id="hero">
           <Act1Hero />
+        </div>
+        <div id="philosophy">
           <Act2Philosophy />
+        </div>
+        <div id="portfolio">
           <Act3Portfolio />
+        </div>
+        <div id="team">
           <Act4Team />
+        </div>
+        <div id="services">
           <Act5Services />
+        </div>
+        <div id="alumni">
           <Act6Alumni />
+        </div>
+        <div id="cta">
           <Act7CTA />
-        </main>
-      </SmoothScroll>
-    </div>
+        </div>
+      </main>
+    </SmoothScroll>
   );
 }
